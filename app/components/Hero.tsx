@@ -163,7 +163,7 @@ export default function Hero() {
           {/* RIGHT COLUMN: MANIFESTO & CTA */}
           <div className="max-w-xl pb-2 lg:pb-4">
             <p className="text-lg md:text-xl xl:text-2xl text-neutral-300 font-light leading-relaxed mb-8">
-              Graham Roberts is a multidisciplinary design leader exploring how AI and emerging technologies can advance human-computer interaction.
+              Graham Roberts is a multidisciplinary design leader leveraging AI, visualization, and emerging technologies to advance insight and understanding.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 md:gap-8">
