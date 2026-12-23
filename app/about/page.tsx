@@ -8,7 +8,6 @@ import {
 } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowRight,
   Mail,
   Linkedin,
   MapPin,
@@ -191,106 +190,135 @@ export default function AboutMagazine() {
               . In every role, my goal has been to guide organizations through 
               technological shifts—from the rise of mobile formats to the integration of generative AI—elevating the standard for how complex information is communicated to global audiences.
             </p>
-
-            {/* Present tense, set apart from the biography by weight and rule
-                rather than by its own section. */}
-            <div className="mt-12 border-l-2 border-blue-500 pl-6 not-prose">
-              <p className="text-xl md:text-2xl font-light text-white leading-snug">
-                Currently I run{" "}
-                <span className="font-medium">Grahaphics</span>, an independent
-                design and consulting studio.
-              </p>
-              <Link
-                href="/studio"
-                className="group mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-colors"
-              >
-                How we can work together
-                <ArrowRight
-                  className="w-4 h-4 group-hover:translate-x-1 transition-transform"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* --- VISUAL BREAK: HAVAS --- */}
-      <section className="relative w-full h-[60vh] overflow-hidden group">
+      {/* --- VISUAL BREAK: UMG --- */}
+      <section
+        id="universal-music-group"
+        className="relative w-full h-[60vh] overflow-hidden group"
+      >
         <div className="absolute inset-0 bg-blue-900/10 z-10 transition-opacity group-hover:opacity-0" />
+        {/* The photograph is near square, so the band a wide banner shows is
+            held on the globe's lettering rather than the planter below it. */}
         <img
-          src="/havas-about.jpg"
-          alt="Havas Health Concept"
-          className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-[2s]"
+          src="/UMG_About.jpg"
+          alt="The Universal Music Group globe outside its headquarters"
+          className="w-full h-full object-cover object-[center_18%] opacity-60 group-hover:scale-105 transition-transform duration-[2s]"
         />
-        <div className="absolute bottom-12 left-6 md:left-24 z-20 max-w-xl">
+        {/* Right-aligned, over the palms, so the title does not sit on the
+            globe's own lettering. */}
+        <div className="absolute bottom-12 right-6 md:right-24 z-20 max-w-xl text-right">
           <span className="font-mono text-xs text-blue-400 uppercase tracking-widest mb-2 block">
-            Building a Discipline
+            Universal Music Group
           </span>
           <h2 className="text-4xl font-bold text-white">
-            Enterprise Innovation
+            Music, Data & Culture
           </h2>
         </div>
       </section>
 
-      {/* --- EXPERIENCE: HAVAS & GOOGLE --- */}
-      <section className="py-32 px-6 bg-neutral-950">
+      {/* --- EXPERIENCE: UMG --- */}
+      <section className="py-32 px-6 bg-neutral-950 border-b border-neutral-900">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Left Rail */}
-          <div className="md:col-span-4 space-y-2">
+          <div className="md:col-span-4">
             <h3 className="text-sm font-mono text-neutral-500 uppercase tracking-widest sticky top-32">
-              Strategy & Leadership
+              Current Role
             </h3>
           </div>
+          <div className="md:col-span-8 prose prose-invert prose-lg">
+            <h3 className="text-2xl font-bold text-white mb-4">
+              Universal Music Group
+            </h3>
+            <p className="text-neutral-400">
+              As <strong>SVP, Head of Information Design</strong>, I am
+              building and leading a global information design function focused
+              on turning complex data into clear, accessible insight. The team
+              sits within UMG&apos;s Product organization, in the Office of the
+              Chief Digital Officer.
+            </p>
+            <p className="text-neutral-400">
+              The work spans formats, from artist tools, AI-driven experiences,
+              and interactive data visualization to motion design and physical
+              spaces. Partnering with Product, Engineering, and Data Science, we
+              help artists and labels spot new opportunities and tell the story
+              of how music connects with culture around the world.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          {/* Right Content */}
-          <div className="md:col-span-8 space-y-16">
-            {/* Havas Block */}
-            <div className="prose prose-invert prose-lg">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Havas Global Network
-              </h3>
-              <p className="text-neutral-400">
-                Most recently, I served as{" "}
-                <strong>EVP of Global Information Design</strong>, where I built 
-                a new design practice from the ground up. Operating in the 
-                high-stakes world of health and biotech, I led teams exploring 
-                how AI and emerging technologies can converge with human creativity 
-                to clarify critical health data for physicians and patients alike.
-              </p>
-            </div>
+      {/* --- EXPERIENCE: HAVAS --- */}
+      {/* Split screens: the photograph bleeds to one edge of the page and
+          the copy holds the other, swapping sides from one role to the next.
+          On a phone the photograph always leads. */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-b border-neutral-900 bg-neutral-950">
+        <div className="relative h-[60vh] md:h-auto md:min-h-[80vh] overflow-hidden group">
+          <img
+            src="/havas-about.jpg"
+            alt="The Havas rooftop in New York"
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 to-transparent" />
+          <span className="absolute bottom-6 left-6 font-mono text-[10px] uppercase tracking-widest text-white/80">
+            Havas New York
+          </span>
+        </div>
 
-            {/* Google Block */}
-            <div className="prose prose-invert prose-lg">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Google Brand Studio
-              </h3>
+        <div className="flex items-center px-6 py-20 md:p-24">
+          <div className="max-w-xl">
+            <span className="font-mono text-xs text-blue-500 uppercase tracking-widest mb-4 block">
+              Building a Discipline
+            </span>
+            <h2 className="text-4xl font-bold tracking-tight text-white mb-6">
+              Havas Global Network
+            </h2>
+            <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
+              As{" "}
+              <strong className="font-semibold text-white">
+                EVP of Global Information Design
+              </strong>
+              , I built a new design practice from the ground up. In health and
+              biotech, where getting information right carries real
+              consequences, I led teams exploring how AI and emerging
+              technologies, paired with human creativity, could make critical
+              health data clear for physicians and patients alike.
+            </p>
+          </div>
+        </div>
+      </section>
 
-              <div className="flex flex-col md:flex-row gap-8 items-start">
-                <p className="text-neutral-400 flex-1 m-0">
-                  Previously, I led digital design at the{" "}
-                  <strong>Google Brand Studio</strong>. My work focused on
-                  solving brand challenges through digital innovation,
-                  specifically using Search data to connect the dots between
-                  Google's mission and the cultural insights buried within the
-                  world's largest information engine.
-                </p>
+      {/* --- EXPERIENCE: GOOGLE --- */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-b border-neutral-900 bg-neutral-950">
+        <div className="relative h-[60vh] md:h-auto md:min-h-[80vh] overflow-hidden group md:order-2">
+          <img
+            src="/google-about.jpg"
+            alt="Graham at Google"
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 to-transparent" />
+          <span className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-widest text-white/80">
+            Brand Studio Team
+          </span>
+        </div>
 
-                {/* Google Image Insert */}
-                <figure className="w-full md:w-64 shrink-0 m-0">
-                  <div className="relative overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 hover:grayscale-0 transition-all duration-700">
-                    <img
-                      src="/google-about.jpg"
-                      alt="Graham at Google"
-                      className="w-full h-auto"
-                    />
-                  </div>
-                  <figcaption className="mt-2 text-center text-[10px] font-mono text-neutral-600 uppercase tracking-wide">
-                    Brand Studio Team
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+        <div className="flex items-center justify-end px-6 py-20 md:p-24 md:order-1">
+          <div className="max-w-xl">
+            <span className="font-mono text-xs text-blue-500 uppercase tracking-widest mb-4 block">
+              Search & Culture
+            </span>
+            <h2 className="text-4xl font-bold tracking-tight text-white mb-6">
+              Google Brand Studio
+            </h2>
+            <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
+              At Google I led digital design for the{" "}
+              <strong className="font-semibold text-white">Brand Studio</strong>
+              , solving brand challenges through digital innovation. Much of
+              that work drew on Search data, surfacing the cultural insights
+              held in the world&apos;s largest information engine and
+              connecting them to Google&apos;s mission.
+            </p>
           </div>
         </div>
       </section>

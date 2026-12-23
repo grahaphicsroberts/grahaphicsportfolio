@@ -48,15 +48,28 @@ export type Notable = {
     poster?: string;
     veil?: string;
     tone?: "light" | "dark";
-    // Panels crop a different way at every breakpoint. `anchor` pins the edge
-    // that has something on it worth keeping, for frames where the middle is
-    // not the point.
-    anchor?: "top";
+    // Panels crop a different way at every breakpoint. `anchor` pins the part
+    // of the frame worth keeping, for frames where the middle is not the
+    // point: the top edge, or the band a third of the way down where a sign's
+    // lettering tends to sit.
+    anchor?: "top" | "lettering";
   };
   link?: { href: string; label: string };
 };
 
 const ITEMS = {
+  umg: {
+    eyebrow: "New role",
+    headline: "Leading information design at Universal Music Group",
+    copy: "I've joined UMG as SVP, Head of Information Design, building a global function that turns complex data into clear, accessible insight.",
+    media: {
+      src: "/UMG_About.jpg",
+      kind: "image",
+      alt: "The Universal Music Group globe outside its headquarters.",
+      anchor: "lettering",
+    },
+    link: { href: "/about#universal-music-group", label: "About the role" },
+  },
   moma: {
     eyebrow: "On view at MoMA",
     headline: "Work featured in the Museum of Modern Art",
@@ -131,7 +144,12 @@ export function NotableFrame({
   // original a URL away. What is left to do is a matter of tone — a frame that
   // was already dark collapses into nothing, so it gets lifted.
   const veiled = veil && tone === "dark" ? "brightness-[1.6] saturate-150" : "";
-  const held = anchor === "top" ? "object-top" : "";
+  const held =
+    anchor === "top"
+      ? "object-top"
+      : anchor === "lettering"
+        ? "object-[center_30%]"
+        : "";
   const scrim = tone === "dark" ? "bg-black/20" : "bg-black/40";
 
   return (

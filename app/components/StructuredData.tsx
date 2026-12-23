@@ -28,14 +28,14 @@ export function PersonSchema() {
           name: "Graham Roberts",
           url: SITE_URL,
           image: `${SITE_URL}/GrahamRoberts_headshot_Gem.jpg`,
-          jobTitle: "Design Leader",
+          jobTitle: "SVP, Head of Information Design",
           description:
-            "Design leader specializing in information design, data visualization, and immersive experiences, and the founder of Grahaphics.",
+            "Design leader specializing in information design, data visualization, and immersive experiences. SVP, Head of Information Design at Universal Music Group, and the founder of Grahaphics.",
           sameAs: PROFILES,
           worksFor: {
             "@type": "Organization",
-            name: "Grahaphics",
-            url: `${SITE_URL}/studio`,
+            name: "Universal Music Group",
+            url: "https://www.universalmusic.com",
           },
           knowsAbout: [
             "Information design",

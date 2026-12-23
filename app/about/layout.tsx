@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About — Senior Design Leader & Founder of Grahaphics",
+  title: "About — SVP, Head of Information Design at Universal Music Group",
   description:
-    "Senior design leader at the frontier of AI, information design, and digital storytelling — from The New York Times and Google to Havas, and now Grahaphics.",
+    "Senior design leader at the frontier of AI, information design, and digital storytelling — from The New York Times, Google, and Havas to Universal Music Group.",
   alternates: { canonical: "/about" },
 };
 

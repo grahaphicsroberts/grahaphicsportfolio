@@ -16,7 +16,7 @@ const TRAVEL = 24;
 
 // The order the banner runs them in.
 const LOCKUPS = (
-  ["moma", "deepmind", "snkrwavs", "kimberly-clark"] as const
+  ["umg", "moma", "deepmind", "snkrwavs", "kimberly-clark"] as const
 ).map(notable);
 
 // Arriving from the side it is travelling toward, and leaving the other way.
