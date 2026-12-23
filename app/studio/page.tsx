@@ -6,7 +6,16 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import Navbar from "../components/Navbar";
 import DotField from "../components/DotField";
+import AvailabilitySign from "../components/AvailabilitySign";
 import { NotableFrame, leaned, notable } from "../components/notable";
+
+// ---------------------------------------------------------------------------
+// WHETHER THE STUDIO IS TAKING ON NEW WORK
+// true runs the sign green with its NO dark; false lights the NO and turns the
+// sign red.
+// ---------------------------------------------------------------------------
+
+const TAKING_PROJECTS = false;
 
 // ---------------------------------------------------------------------------
 // WHAT THE STUDIO IS HIRED FOR
@@ -222,49 +231,62 @@ export default function StudioPage() {
       <header className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-neutral-800 px-6 pt-32 pb-20 md:px-24">
         <DotField />
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-10 max-w-4xl"
-        >
-          <span className="mb-6 block font-mono text-sm uppercase tracking-[0.25em] text-blue-500">
-            Grahaphics &middot; The Studio
-          </span>
+        {/* Beside the headline only once there is room for both without the
+            headline giving ground; below the buttons until then. */}
+        <div className="relative z-10 flex w-full flex-col gap-14 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="max-w-4xl"
+          >
+            <span className="mb-6 block font-mono text-sm uppercase tracking-[0.25em] text-blue-500">
+              Grahaphics &middot; The Studio
+            </span>
 
-          <h1 className="mb-8 text-5xl font-bold leading-[0.92] tracking-tighter text-white md:text-7xl lg:text-8xl">
-            Designing <br /> understanding.
-          </h1>
+            <h1 className="mb-8 text-5xl font-bold leading-[0.92] tracking-tighter text-white md:text-7xl lg:text-8xl">
+              Designing <br /> understanding.
+            </h1>
 
-          <p className="mb-12 max-w-2xl text-xl font-light leading-relaxed text-neutral-300 md:text-2xl">
-            Grahaphics is the independent practice of Graham Roberts.
-            <br />I work with teams across disciplines to transform complex data
-            and concepts into clear and compelling stories and experiences.
-          </p>
+            <p className="mb-12 max-w-2xl text-xl font-light leading-relaxed text-neutral-300 md:text-2xl">
+              Grahaphics is the independent practice of Graham Roberts.
+              <br />I work with teams across disciplines to transform complex data
+              and concepts into clear and compelling stories and experiences.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="mailto:graham@grahaphics.com?subject=Project%20inquiry"
-              className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-black transition-colors hover:bg-neutral-300"
-            >
-              Start a conversation
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
-            <Link
-              href="/#work"
-              className="group inline-flex items-center gap-3 rounded-full border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors hover:border-white/60"
-            >
-              See the work
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </motion.div>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:graham@grahaphics.com?subject=Project%20inquiry"
+                className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-black transition-colors hover:bg-neutral-300"
+              >
+                Start a conversation
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <Link
+                href="/#work"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-white transition-colors hover:border-white/60"
+              >
+                See the work
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="shrink-0"
+          >
+            <AvailabilitySign available={TAKING_PROJECTS} />
+          </motion.div>
+        </div>
       </header>
 
       {/* --- BRANDS --- */}
